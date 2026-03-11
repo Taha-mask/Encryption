@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الشات المشفر - Encrypted Chat</title>
+    <link rel="stylesheet" href="css/chat.css">
+</head>
+
+<body>
+    <!-- شاشة الانضمام -->
+    <div id="joinScreen" class="join-screen">
+        <div class="join-card">
+            <h1>🔐 الشات المشفر</h1>
+            <p class="subtitle">تواصل بأمان مع اختيار نوع التشفير</p>
+            <input type="text" id="usernameInput" class="join-input" placeholder="اسمك (Your Name)" maxlength="20">
+            <input type="text" id="roomInput" class="join-input" placeholder="رقم الغرفة (Room ID)" maxlength="20">
+            <button id="joinBtn" class="join-btn">انضمام للغرفة 🚀</button>
+            <a href="index.html" class="back-link">⬅️ العودة لعملية التشفير</a>
+        </div>
+    </div>
+
+    <!-- شاشة الشات -->
+    <div id="chatScreen" class="chat-screen hidden">
+        <!-- Header -->
+        <div class="chat-header">
+            <div class="header-right">
+                <h2>🔐 الشات المشفر</h2>
+                <span id="roomLabel" class="room-label"></span>
+            </div>
+            <div class="header-left">
+                <span id="usersCount" class="users-count"></span>
+                <a href="index.html" class="back-link-header">⬅️ التشفير</a>
+            </div>
+        </div>
+
+        <!-- منطقة الرسائل -->
+        <div id="messagesArea" class="messages-area">
+            <!-- الرسائل هتتضاف هنا ديناميكياً -->
+        </div>
+
+        <!-- شريط الإرسال -->
+        <div class="send-bar">
+            <div class="send-options">
+                <select id="chatAlgorithm" class="chat-select">
+                    <optgroup label="أحادية الأبجدية">
+                        <option value="caesar">قيصر (Caesar)</option>
+                        <option value="multiplicative">الضربية (Multiplicative)</option>
+                        <option value="affine">أفين (Affine)</option>
+                    </optgroup>
+                    <optgroup label="متعددة الأبجدية">
+                        <option value="vigenere">فيجينير (Vigenère)</option>
+                        <option value="autokey">Autokey</option>
+                        <option value="playfair">Playfair</option>
+                        <option value="hill">Hill</option>
+                    </optgroup>
+                    <optgroup label="التبديل (Transposition)">
+                        <option value="railfence">Rail Fence</option>
+                        <option value="permutation">Permutation</option>
+                    </optgroup>
+                    <optgroup label="حديثة (Modern)">
+                        <option value="aes" selected>AES</option>
+                        <option value="des">DES</option>
+                    </optgroup>
+                </select>
+                <input type="text" id="chatKey" class="chat-key-input" placeholder="المفتاح السري">
+            </div>
+            <div class="send-row">
+                <textarea id="chatMessage" class="chat-input" placeholder="اكتب رسالتك..." rows="1"></textarea>
+                <button id="sendBtn" class="send-btn">إرسال 📨</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- مودال فك التشفير -->
+    <div id="decryptModal" class="modal-overlay hidden">
+        <div class="modal-content decrypt-modal">
+            <span id="closeDecryptModal" class="close-btn">&times;</span>
+            <h3>🔓 فك تشفير الرسالة</h3>
+            <p id="decryptAlgoLabel" class="decrypt-info"></p>
+            <p id="decryptCipherText" class="cipher-preview"></p>
+            <input type="text" id="decryptKeyInput" class="join-input" placeholder="أدخل المفتاح السري">
+            <button id="decryptBtn" class="join-btn" style="margin-top:10px;">فك التشفير 🔑</button>
+            <div id="decryptResult" class="decrypt-result hidden"></div>
+            <button id="showDecryptSteps" class="steps-toggle-btn hidden">💡 شرح الخطوات</button>
+            <div id="decryptStepsContainer" class="steps-container hidden"></div>
+        </div>
+    </div>
+
+    <!-- مكتبة CryptoJS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
+    <!-- Socket.IO -->
+    <script src="/socket.io/socket.io.js"></script>
+    <!-- خوارزميات التشفير المشتركة -->
+    <script src="js/ciphers.js"></script>
+    <!-- منطق الشات -->
+    <script src="js/chat.js"></script>
+</body>
+
+</html>

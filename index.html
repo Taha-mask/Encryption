@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Network Project - Cryptography</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <div class="cipher-container">
+        <h2>أداة التشفير الشاملة</h2>
+        <a href="chat.html" class="chat-link-btn">💬 الدخول للشات المشفر</a>
+
+        <select id="algorithm" class="input-element">
+            <optgroup label="أحادية الأبجدية (Monoalphabetic)">
+                <option value="caesar">التشفرة الجمعية - قيصر (Additive / Caesar)</option>
+                <option value="multiplicative">التشفرة الضربية (Multiplicative)</option>
+                <option value="affine">تشفرة أفين (Affine)</option>
+            </optgroup>
+            <optgroup label="متعددة الأبجدية (Polyalphabetic)">
+                <option value="vigenere">تشفرة فيجينير (Vigenère)</option>
+                <option value="autokey">تشفرة Autokey</option>
+                <option value="playfair">تشفرة Playfair</option>
+                <option value="hill">تشفرة Hill</option>
+            </optgroup>
+            <optgroup label="التبديل (Transposition)">
+                <option value="railfence">سياج السكة الحديد (Rail Fence) - بدون مفتاح</option>
+                <option value="permutation">تبديل المواقع (Permutation) - بمفتاح</option>
+            </optgroup>
+            <optgroup label="خوارزميات حديثة (Modern)">
+                <option value="aes">معيار التشفير المتقدم (AES)</option>
+                <option value="des">معيار تشفير البيانات (DES)</option>
+            </optgroup>
+            <optgroup label="ترميز وتجزئة (Encoding & Hashing)">
+                <option value="base64">ترميز (Base64)</option>
+                <option value="md5">تجزئة (MD5)</option>
+                <option value="sha1">تجزئة (SHA-1)</option>
+                <option value="sha256">تجزئة (SHA-256)</option>
+                <option value="sha512">تجزئة (SHA-512)</option>
+            </optgroup>
+        </select>
+
+        <div class="radio-group" id="modeGroup">
+            <label>
+                <input type="radio" name="mode" value="encrypt" checked> تشفير (Encrypt)
+            </label>
+            <label>
+                <input type="radio" name="mode" value="decrypt" id="decryptRadio"> فك التشفير (Decrypt)
+            </label>
+        </div>
+
+        <textarea id="plaintext" class="input-element" rows="4" placeholder="أدخل النص هنا (Enter text)"></textarea>
+        <input type="text" id="key" class="input-element" placeholder="أدخل المفتاح هنا (Enter key)">
+        <button id="submit">تنفيذ (Submit)</button>
+
+        <div class="result-container">
+            <p id="ciphertext" class="result-box">النتيجة ستظهر هنا...</p>
+
+            <div class="action-buttons">
+                <button id="copyBtn" class="action-btn hidden" title="نسخ النتيجة">📋 نسخ</button>
+                <button id="showStepsBtn" class="action-btn btn-educational hidden" title="كيف حدث هذا؟">💡 شرح
+                    الخطوات</button>
+            </div>
+        </div>
+
+        <!-- Educational Steps Modal Overlay -->
+        <div id="stepsModalOverlay" class="modal-overlay hidden">
+            <div class="modal-content">
+                <span id="closeModalBtn" class="close-btn">&times;</span>
+                <div id="stepsContainer" class="steps-container">
+                    <!-- Steps will be injected here via JS -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- مكتبة CryptoJS للتشفير والهاش المتقدم -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
+    <script src="js/main.js"></script>
+</body>
+
+</html>

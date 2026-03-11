@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📊 لوحة التحكم - Admin Dashboard</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background: #0a0f1a;
+            color: #edf2f4;
+            min-height: 100vh;
+        }
+
+        .dashboard {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #00b4d8;
+            font-size: 24px;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #1a2a35;
+        }
+
+        .stats {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .stat-card {
+            flex: 1;
+            min-width: 120px;
+            background: #1a2a35;
+            border-radius: 12px;
+            padding: 15px;
+            text-align: center;
+            border: 1px solid #2a4050;
+        }
+
+        .stat-card .number {
+            font-size: 36px;
+            font-weight: 700;
+            color: #00b4d8;
+        }
+
+        .stat-card .label {
+            font-size: 13px;
+            color: #8d99ae;
+            margin-top: 5px;
+        }
+
+        .section-title {
+            color: #00b4d8;
+            font-size: 16px;
+            margin: 20px 0 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* الغرف */
+        .rooms-grid {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 15px;
+            min-height: 40px;
+        }
+
+        .room-chip {
+            background: #172a3a;
+            border: 1px solid #2a4050;
+            border-radius: 10px;
+            padding: 10px 15px;
+            font-size: 13px;
+        }
+
+        .room-chip strong {
+            color: #00b4d8;
+        }
+
+        .room-chip .users-list {
+            color: #90e0ef;
+            font-size: 12px;
+            margin-top: 4px;
+        }
+
+        .no-rooms {
+            color: #556677;
+            font-size: 13px;
+            padding: 10px;
+        }
+
+        /* اللوج */
+        .log-container {
+            background: #0d1b2a;
+            border: 1px solid #1a2a35;
+            border-radius: 12px;
+            max-height: 500px;
+            overflow-y: auto;
+        }
+
+        .log-entry {
+            padding: 8px 15px;
+            border-bottom: 1px solid #111d2b;
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            font-size: 14px;
+            animation: fadeIn 0.3s;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-5px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .log-entry:hover {
+            background: #111d2b;
+        }
+
+        .log-icon {
+            font-size: 18px;
+            width: 28px;
+            text-align: center;
+        }
+
+        .log-text {
+            flex: 1;
+            color: #cbd4d8;
+        }
+
+        .log-time {
+            color: #556677;
+            font-size: 11px;
+            direction: ltr;
+            white-space: nowrap;
+        }
+
+        .log-container::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .log-container::-webkit-scrollbar-track {
+            background: #0d1b2a;
+        }
+
+        .log-container::-webkit-scrollbar-thumb {
+            background: #2a4050;
+            border-radius: 3px;
+        }
+
+        .clear-btn {
+            background: transparent;
+            border: 1px solid #2a4050;
+            color: #8d99ae;
+            padding: 5px 12px;
+            border-radius: 6px;
+            font-family: 'Tajawal', sans-serif;
+            font-size: 12px;
+            cursor: pointer;
+            margin-right: auto;
+        }
+
+        .clear-btn:hover {
+            border-color: #ef233c;
+            color: #ef233c;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="dashboard">
+        <h1>📊 لوحة التحكم - Live Dashboard</h1>
+
+        <div class="stats">
+            <div class="stat-card">
+                <div class="number" id="totalRooms">0</div>
+                <div class="label">غرف نشطة</div>
+            </div>
+            <div class="stat-card">
+                <div class="number" id="totalUsers">0</div>
+                <div class="label">مستخدمين متصلين</div>
+            </div>
+            <div class="stat-card">
+                <div class="number" id="totalLogs">0</div>
+                <div class="label">أحداث مسجلة</div>
+            </div>
+        </div>
+
+        <div class="section-title">🏠 الغرف النشطة</div>
+        <div class="rooms-grid" id="roomsGrid">
+            <div class="no-rooms">لا توجد غرف نشطة</div>
+        </div>
+
+        <div style="display:flex; align-items:center; gap:10px;">
+            <div class="section-title" style="margin:0;">📋 سجل الأحداث (Live)</div>
+            <button class="clear-btn" onclick="document.getElementById('logList').innerHTML=''">🗑️ مسح</button>
+        </div>
+        <div class="log-container" style="margin-top:10px;">
+            <div id="logList"></div>
+        </div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script>
+        const socket = io();
+        socket.emit('join-admin');
+
+        const logList = document.getElementById('logList');
+        const roomsGrid = document.getElementById('roomsGrid');
+        const totalRooms = document.getElementById('totalRooms');
+        const totalUsers = document.getElementById('totalUsers');
+        const totalLogs = document.getElementById('totalLogs');
+        let logCount = 0;
+
+        function addLogEntry(entry) {
+            const div = document.createElement('div');
+            div.className = 'log-entry';
+            div.innerHTML = `
+                <span class="log-icon">${entry.icon}</span>
+                <span class="log-text">${entry.text}</span>
+                <span class="log-time">${entry.time}</span>
+            `;
+            logList.prepend(div); // أحدث حدث في الأعلى
+            logCount++;
+            totalLogs.textContent = logCount;
+        }
+
+        // استقبال السجلات السابقة
+        socket.on('log-history', (history) => {
+            logCount = 0;
+            history.forEach(entry => addLogEntry(entry));
+        });
+
+        // استقبال لوج جديد
+        socket.on('new-log', (entry) => {
+            addLogEntry(entry);
+        });
+
+        // تحديث الغرف
+        socket.on('rooms-update', (rooms) => {
+            const keys = Object.keys(rooms);
+            totalRooms.textContent = keys.length;
+            let userTotal = 0;
+
+            if (keys.length === 0) {
+                roomsGrid.innerHTML = '<div class="no-rooms">لا توجد غرف نشطة</div>';
+            } else {
+                roomsGrid.innerHTML = keys.map(roomId => {
+                    const users = rooms[roomId];
+                    userTotal += users.length;
+                    return `<div class="room-chip">
+                        <strong>🏠 ${roomId}</strong>
+                        <div class="users-list">👥 ${users.join('، ')} (${users.length})</div>
+                    </div>`;
+                }).join('');
+            }
+            totalUsers.textContent = userTotal;
+        });
+    </script>
+</body>
+
+</html>
