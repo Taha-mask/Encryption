@@ -1,0 +1,8 @@
+services:
+  - type: web
+    name: network-encrypted-chat
+    env: node
+    buildCommand: npm install
+    startCommand: npm start
+    plan: free
+    region: frankfurt
